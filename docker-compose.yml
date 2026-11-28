@@ -1,0 +1,16 @@
+services:
+  commande-db:
+    image: postgres:16
+    container_name: commande-db
+    environment:
+      POSTGRES_DB: commandedb
+      POSTGRES_USER: commande
+      POSTGRES_PASSWORD: commande
+    ports:
+      - "5440:5432"
+    volumes:
+      - commande-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  commande-data:

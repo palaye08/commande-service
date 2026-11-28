@@ -1,0 +1,22 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: commande-service
+  datasource:
+    url: jdbc:postgresql://localhost:5440/commandedb
+    username: commande
+    password: commande
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# URL du microservice Paiement
+paiement:
+  service:
+    url: http://localhost:8082
